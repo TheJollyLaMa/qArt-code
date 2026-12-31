@@ -1,4 +1,4 @@
-# 𐃉⚸👁️♀︎👁️☿𐃉 -::- qArt-code -::- <img src="./Artizen_Logo.png" alt="Artizen Logo" height="22" style="vertical-align: middle;">
+# 𐃉⚸👁️♀︎👁️☿𐃉 -::- qArt-code -::-
 
 > Another way for **Artizens** to promote their projects, funds, and the platform.
 
@@ -6,7 +6,7 @@
 
 ---
 
-## <img src="./Artizen_Logo.png" alt="Artizen Logo" height="22" style="vertical-align: middle;"> Designed for Artizens
+## 🎨 Designed for Artizens
 
 **qArt-code** is built to give creators and innovators an effortless way to share their work. Whether you are driving traffic to a crowd-funding campaign, an art installation, or a decentralized application, qArt-code helps you design high-impact, scannable QR codes in seconds.
 
@@ -14,7 +14,7 @@
 
 ## 📜 Features & Capabilities
 
-- **Default & Custom Branding:** Pre-loaded with the **dWeb Artizen** logo, with full support to upload your own custom logos or artwork.
+- **Custom Branding:** Starts logo-free, with full support to upload your own logo or artwork for the centre and a translucent watermark.
 - **Granular Visual Styling:**
   - **Body Modules:** Custom dot patterns including *Extra Rounded*, *Dots*, *Rounded*, *Classy*, and *Square*.
   - **Eye & Corner Customization:** Independent shapes and colors for outer frames and inner eye modules.
@@ -32,7 +32,7 @@
 3. **Customize Your Design:**
    - Choose your preferred body pattern and eye styles.
    - Select custom colors for the modules, background, and eyes.
-   - Keep the default Artizen logo or upload your own image.
+   - Optionally add your own centre image or watermark.
 4. **Check Contrast & Density:** Ensure the real-time contrast indicator shows a safe reading score for camera scanning.
 5. **Download & Share:** Click to export your completed QR code as a **PNG** or **SVG** and start promoting your project!
 

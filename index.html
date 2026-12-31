@@ -105,12 +105,6 @@
       pointer-events: none; z-index: 2.5;
     }
 
-    .ipfs-logo {
-      height: 42px; width: auto; opacity: 0.85;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    .ipfs-logo:hover { opacity: 1; transform: scale(1.05); }
-
     .title-group { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
 
     #main-title {
@@ -274,7 +268,6 @@
     @media (max-width: 768px) {
       header { height: auto; padding: 12px 0; }
       .header-content { padding: 0 15px; }
-      .ipfs-logo { height: 32px; }
       #main-title { font-size: 2.6rem; }
       .title-subtitle { font-size: 0.7rem; }
       .header-spacer { width: 32px; }
@@ -297,9 +290,7 @@
     <canvas id="header-background-canvas"></canvas>
 
     <div class="header-content">
-      <a href="https://artizen.fund/index/p/qart-code?season=7" target="_blank" title="Visit qArt-code on Artizen!">
-        <img src="./Artizen_Logo.png" alt="Artizen Logo" class="ipfs-logo">
-      </a>
+      <div class="header-spacer"></div>
       
       <div class="title-group" onclick="openModal()">
         <div id="main-title">-::- qArt-Code -::-</div>
@@ -338,7 +329,7 @@
       <input type="file" id="bgFileInput" accept="image/*" style="margin-bottom: 6px;">
       
       <label>Or Watermark Image URL</label>
-      <input type="text" id="bgImageUrl" value="./Artizen_Logo.png" placeholder="./Artizen_Logo.png">
+      <input type="text" id="bgImageUrl" value="" placeholder="Optional image URL">
 
       <div class="row" style="margin-top: 6px;">
         <div>
@@ -352,7 +343,7 @@
       <input type="file" id="fileInput" accept="image/*" style="margin-bottom: 6px;">
       
       <label>Or Image URL / IPFS Gateway</label>
-      <input type="text" id="imageUrl" value="./Artizen_Logo.png" oninput="updateQR()">
+      <input type="text" id="imageUrl" value="" placeholder="Optional image URL" oninput="updateQR()">
 
       <div class="row" style="margin-top: 6px;">
         <div>
@@ -588,7 +579,6 @@
       margin: 10,
       type: "canvas",
       data: "https://thejollylama.github.io/qArt-code/",
-      image: "./Artizen_Logo.png",
       dotsOptions: {
         type: "extra-rounded",
         gradient: {
