@@ -35,3 +35,7 @@
    - Keep the default Artizen logo or upload your own image.
 4. **Check Contrast & Density:** Ensure the real-time contrast indicator shows a safe reading score for camera scanning.
 5. **Download & Share:** Click to export your completed QR code as a **PNG** or **SVG** and start promoting your project!
+
+### 🔗 Prefill a link
+
+Open `https://thejollylama.github.io/qArt-code/?data=<url-encoded link>` to start with that link already in the target field. Only plain text is read, capped at 1,000 characters. DecentCanopy's 🎨 Customize uses this to open the studio in place.
