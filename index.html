@@ -100,9 +100,9 @@
       padding: 0 30px; display: flex; align-items: center; justify-content: space-between;
     }
 
-    #header-background-canvas {
+    #swarm-canvas {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 2.5;
+      pointer-events: none; z-index: 3;
     }
 
     .title-group { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
@@ -277,6 +277,32 @@
       #qr-wrapper { width: 100%; max-width: 320px; }
       .btn-group { flex-direction: column; }
     }
+
+    .embedded header {
+      flex: none;
+      background: linear-gradient(#041e19a8, #041e19c7), url('./supporter-back.gif') center 58% / cover;
+    }
+    .embedded main { padding: 0; gap: 0; min-width: 0; }
+    .embedded #main-title { color: #bcffea; text-shadow: 0 2px 4px #00170e, 0 0 12px #00170e; }
+    .embedded .title-subtitle { color: #fff; opacity: 1; text-shadow: 0 1px 4px #00170e; }
+    .embedded .controls, .embedded #preview-container { min-width: 0; border-radius: 0; }
+    .embedded .qr-card-outer { max-width: 100%; }
+    .embedded footer { position: relative; height: 76px; flex: none; overflow: hidden; z-index: 1; }
+    @media (min-width: 769px) {
+      .embedded .controls { width: min(420px, 46%); max-height: max(400px, 100dvh - 186px); }
+      .embedded #preview-container { padding: 16px 12px 68px; }
+    }
+    @media (max-width: 480px) {
+      .embedded .header-spacer { width: 0; }
+      .embedded .title-group { margin: auto; }
+      .embedded #main-title { font-size: 9vw; }
+      .embedded .controls input { min-width: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .embedded header { background-image: linear-gradient(#041e19a8, #041e19c7), url('./supporter-back.webp'); }
+      .embedded .banner-layer, .embedded body::before, .embedded .shimmer-active { animation: none; }
+      .embedded canvas:is(#particle-canvas, #swarm-canvas, #sparkle-canvas) { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -287,7 +313,7 @@
     <div class="banner-layer banner-1"></div>
     <div class="banner-layer banner-2"></div>
     <div class="header-overlay"></div>
-    <canvas id="header-background-canvas"></canvas>
+    <canvas id="swarm-canvas" aria-hidden="true"></canvas>
 
     <div class="header-content">
       <div class="header-spacer"></div>
@@ -542,6 +568,16 @@
       </a>
     </div>
   </main>
+
+  <footer hidden aria-hidden="true"></footer>
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.classList.add('embedded');
+      const footer = document.querySelector('footer');
+      footer.hidden = false;
+      footer.append(...document.querySelectorAll('header .banner-layer, header .header-overlay, #swarm-canvas'));
+    }
+  </script>
 
   <div id="about-modal">
     <div id="about-content">
@@ -1001,12 +1037,12 @@
     }
     animateParticles();
 
-    /* Header Crawling Swarm Animation */
-    const headerCanvas = document.getElementById('header-background-canvas');
+    /* The standalone header becomes the footer in the embedded studio. */
+    const headerCanvas = document.getElementById('swarm-canvas');
     const headerCtx = headerCanvas.getContext('2d');
 
     function resizeHeaderCanvas() {
-      const headerEl = document.querySelector('header');
+      const headerEl = headerCanvas.parentElement;
       headerCanvas.width = headerEl.clientWidth;
       headerCanvas.height = headerEl.clientHeight;
     }
