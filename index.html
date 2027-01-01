@@ -278,18 +278,32 @@
       .btn-group { flex-direction: column; }
     }
 
-    .embedded header {
-      flex: none;
-      background: linear-gradient(#041e19a8, #041e19c7), url('./supporter-back.gif') center 58% / cover;
+    .embedded header { flex: none; }
+    .embedded body::before {
+      background: url('./supporter-back.gif') center / cover no-repeat;
+      opacity: .34; filter: none; animation: none;
     }
     .embedded main { padding: 0; gap: 0; min-width: 0; }
     .embedded #main-title { color: #bcffea; text-shadow: 0 2px 4px #00170e, 0 0 12px #00170e; }
     .embedded .title-subtitle { color: #fff; opacity: 1; text-shadow: 0 1px 4px #00170e; }
-    .embedded .controls, .embedded #preview-container { min-width: 0; border-radius: 0; }
-    .embedded .qr-card-outer { max-width: 100%; }
-    .embedded footer { position: relative; height: 76px; flex: none; overflow: hidden; z-index: 1; }
+    .embedded .controls, .embedded #preview-container { min-width: 0; border-radius: 0; backdrop-filter: none; }
+    .embedded #preview-container { background: transparent; border: none; }
+    .embedded .qr-card-outer { max-width: 100%; background: #fff; }
+    .embedded .controls { background: #06261ec9; padding: 0 16px 16px; }
+    .embedded .controls :is(select,input,.row > div) { min-width: 0; }
+    .embedded .controls input[type=file] { max-width: 100%; }
+    .embedded .controls section:not([hidden]) { display: flex; flex-direction: column; gap: 12px; }
+    .embedded .control-group-title { margin: 0; color: #b4f9df; }
+    .embedded .btn-group { margin-top: auto; flex-direction: row; }
+    .roadmap { position: sticky; top: 0; z-index: 3; background: #0b2d25; padding: 10px 0; }
+    .roadmap div { display: flex; gap: 3px; align-items: center; }
+    .roadmap button { flex: 1; min-width: 0; padding: 8px 0; color: #bcffea; background: #17463b; }
+    .roadmap [aria-current] { background: #a1f4ce; color: #082c21; }
+    .roadmap button:disabled { opacity: .38; cursor: default; }
+    .roadmap output { flex: 5; text-align: center; font-size: .88rem; }
+    .roadmap div + div { margin-top: 7px; }
     @media (min-width: 769px) {
-      .embedded .controls { width: min(420px, 46%); max-height: max(400px, 100dvh - 186px); }
+      .embedded .controls { width: min(420px, 46%); max-height: max(400px, 100dvh - 110px); }
       .embedded #preview-container { padding: 16px 12px 68px; }
     }
     @media (max-width: 480px) {
@@ -299,7 +313,7 @@
       .embedded .controls input { min-width: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .embedded header { background-image: linear-gradient(#041e19a8, #041e19c7), url('./supporter-back.webp'); }
+      .embedded body::before { background-image: url('./supporter-back.webp'); }
       .embedded .banner-layer, .embedded body::before, .embedded .shimmer-active { animation: none; }
       .embedded canvas:is(#particle-canvas, #swarm-canvas, #sparkle-canvas) { display: none; }
     }
@@ -569,13 +583,55 @@
     </div>
   </main>
 
-  <footer hidden aria-hidden="true"></footer>
   <script>
     if (window.self !== window.top) {
       document.documentElement.classList.add('embedded');
-      const footer = document.querySelector('footer');
-      footer.hidden = false;
-      footer.append(...document.querySelectorAll('header .banner-layer, header .header-overlay, #swarm-canvas'));
+      const controls = document.querySelector('.controls');
+      const roadmap = document.createElement('nav');
+      roadmap.className = 'roadmap';
+      roadmap.setAttribute('aria-label', 'QR customization steps');
+      roadmap.innerHTML = `<div></div><div>
+        <button type="button" aria-label="Previous step">←</button>
+        <output aria-live="polite"></output>
+        <button type="button" aria-label="Next step">→</button></div>`;
+      const [prev, next] = roadmap.querySelectorAll('button');
+      const steps = [];
+      let current = 0;
+      function showStep(index) {
+        current = index;
+        steps.forEach(({ page, button }, i) => {
+          page.hidden = i !== current;
+          if (page.hidden) button.removeAttribute('aria-current');
+          else button.setAttribute('aria-current', 'step');
+        });
+        prev.disabled = !current;
+        next.disabled = current === steps.length - 1;
+        roadmap.querySelector('output').textContent = `${current + 1} / ${steps.length} · ${steps[current].name}`;
+        controls.scrollTop = 0;
+      }
+      const names = ['Content', 'Watermark', 'Logo', 'Pattern', 'Frames', 'Eyes', 'Shimmer', 'Sparkles'];
+      controls.querySelectorAll('.control-group-title').forEach((title, index) => {
+        const page = document.createElement('section'), button = document.createElement('button');
+        page.id = `step-${index}`;
+        page.setAttribute('aria-label', title.textContent);
+        controls.insertBefore(page, title);
+        page.append(title);
+        while (page.nextElementSibling && !page.nextElementSibling.matches('.control-group-title, .btn-group')) {
+          page.append(page.nextElementSibling);
+        }
+        button.type = 'button';
+        button.textContent = index + 1;
+        button.title = names[index];
+        button.setAttribute('aria-label', `${index + 1}. ${title.textContent}`);
+        button.setAttribute('aria-controls', page.id);
+        button.onclick = () => showStep(index);
+        roadmap.firstElementChild.append(button);
+        steps.push({ page, button, name: names[index] });
+      });
+      prev.onclick = () => showStep(current - 1);
+      next.onclick = () => showStep(current + 1);
+      controls.prepend(roadmap);
+      showStep(0);
     }
   </script>
 
@@ -1037,7 +1093,6 @@
     }
     animateParticles();
 
-    /* The standalone header becomes the footer in the embedded studio. */
     const headerCanvas = document.getElementById('swarm-canvas');
     const headerCtx = headerCanvas.getContext('2d');
 

@@ -16,8 +16,10 @@
 
 When embedded in Canopy, the studio fills the Customize panel edge to edge.
 The [saved qArt-code Supporter design](https://gateway.pinata.cloud/ipfs/bafkreif3f5phhxr46nrfivux6vknvpnvfoeq63b6xheivchmsyiiukidem)
-supplies the animated header (a still for reduced motion). The original banner
-and swarm move to the footer. Neither decoration is part of the exported QR.
+supplies the clear, low-opacity page background (a still for reduced motion).
+The banners and swarm stay in the header. The QR has its own opaque surface;
+neither decoration is exported. Use the roadmap or arrows to visit eight
+customization panels. Settings and both download buttons stay available.
 
 - **Custom Branding:** Starts logo-free, with full support to upload your own logo or artwork for the centre and a translucent watermark.
 - **Granular Visual Styling:**
